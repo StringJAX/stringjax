@@ -1,6 +1,10 @@
 # The StringJAX project: Compiling String Theory
 
 <p align="center">
+    <img src="https://raw.githubusercontent.com/StringJAX/stringjax/main/documentation/source/_static/stringjax_logo.png" alt="StringJAX" width="560"/>
+</p>
+
+<p align="center">
     <a href="https://stringjax.readthedocs.io"><img src="https://readthedocs.org/projects/stringjax/badge/?version=latest" alt="Doc"/></a>
     <a href="https://pypi.org/project/stringjax/"><img src="https://img.shields.io/pypi/v/stringjax.svg" alt="StringJAX"/></a>
     <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python"/></a>

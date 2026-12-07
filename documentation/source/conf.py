@@ -73,6 +73,8 @@ suppress_warnings = [
 html_theme = "sphinx_book_theme"
 html_title = "StringJAX"
 html_static_path = ["_static"]
+html_logo = "_static/stringjax_logo.png"  # drawn by documentation/logo/make_logo.py
+html_favicon = "_static/stringjax_icon.png"
 html_theme_options = {
     "repository_url": "https://github.com/StringJAX/stringjax",
     "repository_branch": "main",
