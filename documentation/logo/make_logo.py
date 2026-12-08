@@ -11,18 +11,19 @@ Writes, next to the documentation sources:
 
 Usage: python make_logo.py [FONT_DIR]   (FONT_DIR holds Roboto-Bold.ttf and Roboto-Regular.ttf; default /Library/Fonts)
 """
+
 import sys
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from matplotlib.font_manager import FontProperties  # noqa: E402
-from matplotlib.patches import PathPatch  # noqa: E402
-from matplotlib.textpath import TextPath  # noqa: E402
-from matplotlib.transforms import Affine2D  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.font_manager import FontProperties
+from matplotlib.patches import PathPatch
+from matplotlib.textpath import TextPath
+from matplotlib.transforms import Affine2D
 
 FONTS = Path(sys.argv[1] if len(sys.argv) > 1 else "/Library/Fonts")
 BOLD = FontProperties(fname=str(FONTS / "Roboto-Bold.ttf"))
@@ -50,7 +51,9 @@ def emblem(ax, cx, cy, size):
         X, Y = cx + 0.5 * size * r * np.cos(theta), cy + 0.5 * size * tilt * r * np.sin(theta)
         t = k / (k_snap - 1)
         color = ORANGE if k in (0, k_snap - 1) else mix(BLUE, PURPLE, t)
-        ax.plot(X, Y, color=color, lw=1.1 if color == ORANGE else 0.9, alpha=0.9, solid_capstyle="round")
+        ax.plot(
+            X, Y, color=color, lw=1.1 if color == ORANGE else 0.9, alpha=0.9, solid_capstyle="round"
+        )
     r = 1.0 + 0.6 * amp * np.cos(n * theta + 0.35)  # one snapshot drawn strong, as the string
     X, Y = cx + 0.5 * size * r * np.cos(theta), cy + 0.5 * size * tilt * r * np.sin(theta)
     ax.plot(X, Y, color=SLATE, lw=2.6, solid_capstyle="round")
@@ -61,7 +64,11 @@ def word(ax, text, x, y, size, prop, color=None, gradient=None, spacing=0.0):
     if spacing:
         cursor = x
         for ch in text:
-            cursor = word(ax, ch, cursor, y, size, prop, color=color) + spacing if ch != " " else cursor + 0.32 * size
+            cursor = (
+                word(ax, ch, cursor, y, size, prop, color=color) + spacing
+                if ch != " "
+                else cursor + 0.32 * size
+            )
         return cursor - spacing
     path = TextPath((0, 0), text, size=1.0, prop=prop)
     path = Affine2D().scale(size).translate(x, y).transform_path(path)
@@ -71,7 +78,14 @@ def word(ax, text, x, y, size, prop, color=None, gradient=None, spacing=0.0):
         (x0, y0), (x1, y1) = path.get_extents().get_points()
         grad = np.linspace(0.0, 1.0, 256)[None, :]
         cmap = matplotlib.colors.LinearSegmentedColormap.from_list("g", gradient)
-        im = ax.imshow(grad, extent=(x0, x1, y0, y1), cmap=cmap, aspect="auto", interpolation="bicubic", zorder=3)
+        im = ax.imshow(
+            grad,
+            extent=(x0, x1, y0, y1),
+            cmap=cmap,
+            aspect="auto",
+            interpolation="bicubic",
+            zorder=3,
+        )
         patch = PathPatch(path, facecolor="none", edgecolor="none")
         ax.add_patch(patch)
         im.set_clip_path(patch)
@@ -118,4 +132,9 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     logo()
     icon()
-    print("wrote", ", ".join(str(OUT / f) for f in ("stringjax_logo.png", "stringjax_logo.svg", "stringjax_icon.png")))
+    print(
+        "wrote",
+        ", ".join(
+            str(OUT / f) for f in ("stringjax_logo.png", "stringjax_logo.svg", "stringjax_icon.png")
+        ),
+    )
